@@ -79,6 +79,7 @@ footer{text-align:center;color:#766e70;font-size:11px;margin-top:28px;letter-spa
 <script>
 const SUPABASE_URL='https://wwbwlvvvhtmdbmxpqngx.supabase.co';
 const SUPABASE_KEY='sb_publishable_EbKr6BjJf8QVmbjSW7kbxg_JrLweMYF';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,profile=null,students=[],fees=[],attendance=[];
 const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const msg=s=>$('appMsg').textContent=s||'';
