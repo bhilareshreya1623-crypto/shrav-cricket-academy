@@ -1,0 +1,9 @@
+{
+  "name": "SHRAV Cricket Academy",
+  "short_name": "SHRAV Academy",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111012",
+  "theme_color": "#171416",
+  "icons": []
+}
