@@ -78,8 +78,7 @@ footer{text-align:center;color:#766e70;font-size:11px;margin-top:28px;letter-spa
 <div class="modal" id="paymentModal"><form class="dialog" id="paymentForm"><h3>Record payment</h3><input type="hidden" id="paymentStudentId"><label>Total amount paid so far (₹)<input class="field" id="amountPaid" type="number" min="0" required></label><label>Due date<input class="field" id="paymentDueDate" type="date"></label><label>Payment note<input class="field" id="paymentNote"></label><div class="actions"><button type="button" class="secondary" id="cancelPayment">Cancel</button><button type="submit">Save payment</button></div></form></div>
 <script>
 const SUPABASE_URL='https://wwbwlvvvhtmdbmxpqngx.supabase.co';
-const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdWIiLCJyZWYiOiJ3d2J3bHZ2dmh0ZGJteHBxbmd4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0ODU4OTYsImV4cCI6MjExMzA2MTg5Nn0.-l6WWFK1oD5Z1YKvKCIEpJkplV1V1YW6nDOHitIQCus';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_KEY='sb_publishable_EbKr6BjJf8QVmbjSW7kbxg_JrLweMYF';
 let currentUser=null,profile=null,students=[],fees=[],attendance=[];
 const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const msg=s=>$('appMsg').textContent=s||'';
