@@ -1,93 +1,103 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171416"><meta name="description" content="SHRAV Cricket Academy student, fee and attendance manager">
-<link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171416">
 <title>SHRAV Cricket Academy</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#111012;--panel:#1b181a;--panel2:#221e20;--gold:#d2b477;--gold2:#f0d9a5;--muted:#aaa1a2;--line:#393135;--white:#f7f3ed;--green:#9ad5aa;--red:#f09b9b;--yellow:#f1d18b}
+:root{--bg:#111012;--panel:#1b181a;--panel2:#221e20;--gold:#d2b477;--gold2:#f0d9a5;--muted:#aaa1a2;--line:#393135;--white:#f7f3ed;--green:#9ad5aa;--red:#f09b9b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 Inter,system-ui,Segoe UI,sans-serif}
-header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:linear-gradient(120deg,#21191d,#121012);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:14px}.crest{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px}.brand h1{font:600 19px Georgia,serif;letter-spacing:2px;margin:0}.brand p{margin:2px 0 0;color:var(--gold);font-size:11px;letter-spacing:3px}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#1b1517;padding:10px 14px;border-radius:9px;font-weight:700}button.secondary{background:transparent;color:var(--gold)}button.danger{background:#48262b;color:#ffdada;border-color:#75434a}button.small{padding:6px 9px;font-size:12px}
-main{max-width:1400px;margin:auto;padding:24px clamp(14px,3vw,36px) 60px}.topline{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.topline h2{font:500 30px Georgia,serif;margin:3px 0}.muted{color:var(--muted)}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{background:transparent;color:var(--muted);border:1px solid var(--line)}.tab.active{background:var(--gold);color:#1b1517;border-color:var(--gold)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.card .label{font-size:12px;color:var(--muted)}.card .value{font:600 27px Georgia,serif;color:var(--gold2);margin-top:6px}.card .sub{font-size:11px;color:var(--muted);margin-top:4px}
-.panel h3{font:500 20px Georgia,serif;margin:0 0 14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.field{background:#100e10;border:1px solid var(--line);color:var(--white);border-radius:8px;padding:10px;min-width:0}.field::placeholder{color:#82797b}.toolbar .field{flex:1;min-width:160px}
-table{width:100%;border-collapse:collapse;min-width:850px}th{text-align:left;color:var(--gold2);font-size:12px;font-weight:600;background:#282125}td,th{padding:11px 10px;border-bottom:1px solid var(--line)}td{font-size:13px}tr:hover td{background:#211d1f}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
-.pill{display:inline-block;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700}.paid{background:#244332;color:#b9edc8}.pending{background:#514124;color:#ffe2a2}.overdue{background:#51282d;color:#ffc0c0}.present{background:#244332;color:#b9edc8}.absent{background:#51282d;color:#ffc0c0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden{display:none!important}.empty{padding:28px;text-align:center;color:var(--muted)}
-.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:15px;z-index:10}.modal.open{display:grid}.dialog{width:min(620px,100%);max-height:92vh;overflow:auto;background:var(--panel2);border:1px solid var(--gold);border-radius:16px;padding:20px}.dialog h3{margin-top:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid label{display:grid;gap:5px;font-size:12px;color:var(--muted)}.formgrid .wide{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.notice{border:1px solid #665638;background:#2b251b;color:#f2dfb6;padding:12px;border-radius:10px;font-size:12px;margin:16px 0}
-footer{text-align:center;color:#766e70;font-size:11px;margin-top:30px;letter-spacing:1px}
-@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}@media(max-width:500px){.cards{grid-template-columns:1fr 1fr}.card .value{font-size:22px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.brand h1{font-size:16px}}
+header{padding:20px clamp(16px,4vw,42px);border-bottom:1px solid var(--line);background:linear-gradient(120deg,#21191d,#121012);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.crest{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:21px}.brand h1{font:600 18px Georgia,serif;letter-spacing:2px;margin:0}.brand p{margin:2px 0 0;color:var(--gold);font-size:10px;letter-spacing:3px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#1b1517;padding:10px 14px;border-radius:9px;font-weight:700}button.secondary{background:transparent;color:var(--gold)}button.danger{background:#48262b;color:#ffdada;border-color:#75434a}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1350px;margin:auto;padding:24px clamp(14px,3vw,36px) 55px}.hidden{display:none!important}.muted{color:var(--muted)}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.panel h3{font:500 20px Georgia,serif;margin:0 0 14px}
+.login{max-width:420px;margin:7vh auto}.login h2{font:500 28px Georgia,serif}.field{width:100%;background:#100e10;border:1px solid var(--line);color:var(--white);border-radius:8px;padding:11px;margin:5px 0 12px}.field::placeholder{color:#82797b}label{display:block;color:var(--muted);font-size:12px}
+.topline{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.topline h2{font:500 29px Georgia,serif;margin:3px 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{background:transparent;color:var(--muted);border-color:var(--line)}.tab.active{background:var(--gold);color:#1b1517;border-color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px;margin:18px 0}.card .label{font-size:12px;color:var(--muted)}.card .value{font:600 25px Georgia,serif;color:var(--gold2);margin-top:6px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.toolbar .field{flex:1;min-width:160px;margin:0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;color:var(--gold2);font-size:12px;background:#282125}td,th{padding:11px 10px;border-bottom:1px solid var(--line)}td{font-size:13px}
+.notice{border:1px solid #665638;background:#2b251b;color:#f2dfb6;padding:12px;border-radius:10px;font-size:12px;margin:12px 0}.status{display:inline-block;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700}.paid,.present{background:#244332;color:#b9edc8}.pending{background:#514124;color:#ffe2a2}.overdue,.absent{background:#51282d;color:#ffc0c0}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:15px;z-index:5}.modal.open{display:grid}.dialog{width:min(600px,100%);max-height:92vh;overflow:auto;background:var(--panel2);border:1px solid var(--gold);border-radius:16px;padding:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+footer{text-align:center;color:#766e70;font-size:11px;margin-top:28px;letter-spacing:1px}
+@media(max-width:760px){.cards{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}header{align-items:flex-start}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="crest">✦</div><div><h1>SHRAV CRICKET ACADEMY</h1><p>TRAIN • PLAY • GROW</p></div></div><div><button class="secondary" id="backupBtn">Export backup</button> <button id="addTop">+ Add student</button></div></header>
+<header><div class="brand"><div class="crest">✦</div><div><h1>SHRAV CRICKET ACADEMY</h1><p>TRAIN • PLAY • GROW</p></div></div><div id="headerActions" class="hidden"><span id="who" class="muted"></span> <button class="secondary" id="logoutBtn">Log out</button></div></header>
 <main>
-<div class="topline"><div><div class="eyebrow">Academy management</div><h2 id="pageTitle">Overview</h2><div class="muted">A clearer view of every player, payment and session.</div></div><div class="muted" id="today"></div></div>
-<nav>
-<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="students">Students</button><button class="tab" data-tab="fees">Fees</button><button class="tab" data-tab="attendance">Attendance</button><button class="tab" data-tab="parents">Parent view</button>
-</nav>
-<section id="dashboard">
-<div class="cards">
-<div class="card"><div class="label">TOTAL STUDENTS</div><div class="value" id="kStudents">0</div><div class="sub">Registered players</div></div>
-<div class="card"><div class="label">FEES RECEIVED</div><div class="value" id="kReceived">₹0</div><div class="sub">Payments recorded</div></div>
-<div class="card"><div class="label">OUTSTANDING</div><div class="value" id="kDue">₹0</div><div class="sub">Amount still to collect</div></div>
-<div class="card"><div class="label">PAYMENTS PENDING</div><div class="value" id="kPending">0</div><div class="sub">Pending or overdue players</div></div>
-</div>
-<div class="grid2"><div class="panel"><h3>Fee follow-up</h3><div id="dashDue" class="muted">No pending fees.</div></div><div class="panel"><h3>Batch snapshot</h3><div id="batchSnapshot" class="muted">No students added yet.</div></div></div>
-<div class="notice">First-time setup: add your real players in <b>Students</b>, then record payments and attendance. Sample records are not pre-filled.</div>
+<section id="loginView" class="panel login">
+<div class="eyebrow">Secure staff access</div><h2>Welcome back</h2><p class="muted">Sign in with your academy Admin or Coach account.</p>
+<label>Email<input class="field" id="email" type="email" autocomplete="username" placeholder="Email address"></label>
+<label>Password<input class="field" id="password" type="password" autocomplete="current-password" placeholder="Password"></label>
+<button id="loginBtn">Log in</button><p id="loginMsg" class="muted"></p>
 </section>
-<section id="students" class="hidden"><div class="panel"><div class="toolbar"><input class="field" id="studentSearch" placeholder="Search name, batch or phone"><button id="addStudent">+ Add student</button></div><div class="tablewrap"><table><thead><tr><th>Player</th><th>Age</th><th>Batch / timing</th><th>Contact</th><th>Fee</th><th>Sessions</th><th>Actions</th></tr></thead><tbody id="studentRows"></tbody></table></div></div></section>
-<section id="fees" class="hidden"><div class="panel"><div class="toolbar"><input class="field" id="feeSearch" placeholder="Search student"><span class="muted">Update paid amount to refresh pending balance automatically.</span></div><div class="tablewrap"><table><thead><tr><th>Player</th><th>Fee</th><th>Paid</th><th>Pending</th><th>Status</th><th>Due date</th><th>Action</th></tr></thead><tbody id="feeRows"></tbody></table></div></div></section>
-<section id="attendance" class="hidden"><div class="panel"><div class="toolbar"><input class="field" type="date" id="attDate"><select class="field" id="attBatch"><option value="">All batches</option><option>Saturday</option><option>Sunday</option></select><span class="muted">Choose Present or Absent for each player.</span></div><div class="tablewrap"><table><thead><tr><th>Player</th><th>Batch</th><th>Attendance</th><th>Sessions completed</th></tr></thead><tbody id="attRows"></tbody></table></div></div></section>
-<section id="parents" class="hidden"><div class="panel"><h3>Parent view preview</h3><div class="notice">This is a local preview, not a private parent login. Do not share this device or link as a secure parent portal.</div><div class="toolbar"><select class="field" id="parentSelect"><option value="">Choose a player</option></select></div><div id="parentCard" class="muted">Select a player to preview their fee and session summary.</div></div></section>
+<section id="appView" class="hidden">
+<div class="topline"><div><div class="eyebrow">Academy management</div><h2 id="pageTitle">Overview</h2><div class="muted">Players, fees and training sessions.</div></div><div class="muted" id="today"></div></div>
+<nav><button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="students">Students</button><button class="tab" data-tab="fees">Fees</button><button class="tab" data-tab="attendance">Attendance</button></nav>
+<section id="dashboard">
+<div class="cards"><div class="card"><div class="label">TOTAL STUDENTS</div><div class="value" id="kStudents">0</div></div><div class="card"><div class="label">FEES RECEIVED</div><div class="value" id="kReceived">₹0</div></div><div class="card"><div class="label">OUTSTANDING</div><div class="value" id="kDue">₹0</div></div><div class="card"><div class="label">PAYMENTS PENDING</div><div class="value" id="kPending">0</div></div></div>
+<div class="panel"><h3>Fee follow-up</h3><div id="dashDue" class="muted">No pending fees.</div></div>
+</section>
+<section id="students" class="hidden"><div class="panel"><div class="toolbar"><input class="field" id="studentSearch" placeholder="Search player or parent phone"><button id="addStudent">+ Add student</button></div><div class="tablewrap"><table><thead><tr><th>Player</th><th>Age group</th><th>Batch</th><th>Parent contact</th><th>Monthly fee</th><th>Action</th></tr></thead><tbody id="studentRows"></tbody></table></div></div></section>
+<section id="fees" class="hidden"><div class="panel"><div class="toolbar"><input class="field" id="feeSearch" placeholder="Search player"></div><div class="tablewrap"><table><thead><tr><th>Player</th><th>Due</th><th>Paid</th><th>Pending</th><th>Due date</th><th>Action</th></tr></thead><tbody id="feeRows"></tbody></table></div></div></section>
+<section id="attendance" class="hidden"><div class="panel"><div class="toolbar"><input class="field" type="date" id="attDate"><select class="field" id="attBatch"><option value="">All batches</option><option>Saturday</option><option>Sunday</option></select></div><div class="tablewrap"><table><thead><tr><th>Player</th><th>Batch</th><th>Attendance</th><th>Sessions</th></tr></thead><tbody id="attRows"></tbody></table></div></div></section>
+<p id="appMsg" class="muted"></p>
+</section>
 <footer>SHRAV CRICKET ACADEMY · DISCIPLINE TODAY. SUCCESS TOMORROW.</footer>
 </main>
-<div class="modal" id="studentModal"><form class="dialog" id="studentForm"><h3 id="modalTitle">Add player</h3><input type="hidden" id="editId"><div class="formgrid">
+<div class="modal" id="studentModal"><form class="dialog" id="studentForm"><h3 id="modalTitle">Add player</h3><input type="hidden" id="editId">
+<div class="formgrid">
 <label>Student name *<input class="field" id="name" required></label>
+<label>Date of birth<input class="field" id="dob" type="date"></label>
 <label>Age group<select class="field" id="age"><option>U10</option><option>U12</option><option>U14</option><option>U19</option></select></label>
-<label>Batch / day<select class="field" id="batch"><option>Saturday</option><option>Sunday</option><option>Other</option></select></label>
+<label>Batch day<select class="field" id="batch"><option>Saturday</option><option>Sunday</option><option>Other</option></select></label>
 <label>Batch timing<input class="field" id="timing" placeholder="e.g. 9–10 AM"></label>
-<label>Parent contact<input class="field" id="phone" inputmode="tel" placeholder="Phone number"></label>
-<label>Monthly / course fee (₹)<input class="field" id="fee" type="number" min="0" value="2500"></label>
-<label>Amount already paid (₹)<input class="field" id="paid" type="number" min="0" value="0"></label>
-<label>Due date<input class="field" id="dueDate" type="date"></label>
-<label class="wide">Notes / remarks<textarea class="field" id="notes" rows="2"></textarea></label>
-</div><div class="actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button type="submit">Save player</button></div></form></div>
+<label>Parent name<input class="field" id="parentName"></label>
+<label>Parent phone<input class="field" id="phone" inputmode="tel"></label>
+<label>Monthly fee (₹)<input class="field" id="fee" type="number" min="0" value="2500"></label>
+<label class="wide">Notes<textarea class="field" id="notes" rows="2"></textarea></label>
+</div><div class="actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button type="submit">Save student</button></div></form></div>
+<div class="modal" id="paymentModal"><form class="dialog" id="paymentForm"><h3>Record payment</h3><input type="hidden" id="paymentStudentId">
+<label>Total amount paid so far (₹)<input class="field" id="amountPaid" type="number" min="0" required></label>
+<label>Due date<input class="field" id="paymentDueDate" type="date"></label><label>Payment note<input class="field" id="paymentNote"></label>
+<div class="actions"><button type="button" class="secondary" id="cancelPayment">Cancel</button><button type="submit">Save payment</button></div></form></div>
 <script>
-const $=id=>document.getElementById(id); let students=JSON.parse(localStorage.getItem('shrav_students')||'[]');let attendance=JSON.parse(localStorage.getItem('shrav_attendance')||'{}');
-const money=n=>'₹'+Number(n||0).toLocaleString('en-IN'); const save=()=>{localStorage.setItem('shrav_students',JSON.stringify(students));localStorage.setItem('shrav_attendance',JSON.stringify(attendance));render()};
-const pending=s=>Math.max(0,Number(s.fee||0)-Number(s.paid||0));
-const status=s=>pending(s)===0?'Paid':(s.dueDate && s.dueDate<new Date().toISOString().slice(0,10)?'Overdue':'Pending');
-const sessions=s=>Object.values(attendance).filter(x=>x[s.id]==='Present').length;
-function render(){
-$('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-$('kStudents').textContent=students.length;$('kReceived').textContent=money(students.reduce((a,s)=>a+Number(s.paid||0),0));$('kDue').textContent=money(students.reduce((a,s)=>a+pending(s),0));$('kPending').textContent=students.filter(s=>status(s)!=='Paid').length;
-let due=students.filter(s=>status(s)!=='Paid');$('dashDue').innerHTML=due.length?due.slice(0,6).map(s=>`<p>${esc(s.name)} <b style="float:right">${money(pending(s))}</b><br><small class="muted">${status(s)} · Due ${s.dueDate||'not set'}</small></p>`).join(''):'No pending fees.';
-let groups=['Saturday','Sunday','Other'];$('batchSnapshot').innerHTML=groups.map(b=>`<p>${b}<b style="float:right">${students.filter(s=>s.batch===b).length} players</b></p>`).join('');
-let q=$('studentSearch').value.toLowerCase();$('studentRows').innerHTML=students.filter(s=>(s.name+' '+s.batch+' '+s.phone).toLowerCase().includes(q)).map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${s.age}</td><td>${s.batch} · ${esc(s.timing||'')}</td><td>${esc(s.phone||'—')}</td><td>${money(s.fee)}</td><td>${sessions(s)} / 8</td><td><button class="small secondary" onclick="editStudent('${s.id}')">Edit</button> <button class="small danger" onclick="deleteStudent('${s.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No students yet. Add your first player.</td></tr>';
-let fq=$('feeSearch').value.toLowerCase();$('feeRows').innerHTML=students.filter(s=>s.name.toLowerCase().includes(fq)).map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${money(s.fee)}</td><td>${money(s.paid)}</td><td>${money(pending(s))}</td><td><span class="pill ${status(s).toLowerCase()}">${status(s)}</span></td><td>${s.dueDate||'—'}</td><td><button class="small secondary" onclick="recordPayment('${s.id}')">Record payment</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No fee records yet.</td></tr>';
-let d=$('attDate').value||new Date().toISOString().slice(0,10), b=$('attBatch').value;
-$('attRows').innerHTML=students.filter(s=>!b||s.batch===b).map(s=>{let v=attendance[d]?.[s.id]||'';return `<tr><td><b>${esc(s.name)}</b></td><td>${s.batch}</td><td><button class="small ${v==='Present'?'':'secondary'}" onclick="mark('${d}','${s.id}','Present')">Present</button> <button class="small ${v==='Absent'?'danger':'secondary'}" onclick="mark('${d}','${s.id}','Absent')">Absent</button></td><td>${sessions(s)} / 8</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">No players in this batch.</td></tr>';
-let sel=$('parentSelect'),old=sel.value;sel.innerHTML='<option value="">Choose a player</option>'+students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');sel.value=old;
-parentPreview();
-}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openModal(s){$('studentForm').reset();$('editId').value=s?.id||'';$('modalTitle').textContent=s?'Edit player':'Add player';$('name').value=s?.name||'';$('age').value=s?.age||'U10';$('batch').value=s?.batch||'Saturday';$('timing').value=s?.timing||'';$('phone').value=s?.phone||'';$('fee').value=s?.fee??2500;$('paid').value=s?.paid??0;$('dueDate').value=s?.dueDate||'';$('notes').value=s?.notes||'';$('studentModal').classList.add('open')}
-function editStudent(id){openModal(students.find(s=>s.id===id))}
-function deleteStudent(id){let s=students.find(x=>x.id===id);if(confirm('Delete '+s.name+'? This cannot be undone.')){students=students.filter(x=>x.id!==id);save()}}
-function recordPayment(id){let s=students.find(x=>x.id===id);let amount=prompt('Enter total amount received so far for '+s.name+' (₹):',s.paid||0);if(amount!==null&&amount.trim()!==''&&!isNaN(amount)&&Number(amount)>=0){s.paid=Number(amount);save()}}
-function mark(day,id,value){attendance[day]=attendance[day]||{};attendance[day][id]=value;save()}
-function parentPreview(){let s=students.find(x=>x.id===$('parentSelect').value);$('parentCard').innerHTML=s?`<h3>${esc(s.name)} · ${s.age}</h3><p>Batch: ${s.batch} ${esc(s.timing||'')}</p><p>Fee: <b>${money(s.fee)}</b> · Paid: <b>${money(s.paid)}</b> · Pending: <b>${money(pending(s))}</b></p><p>Status: <span class="pill ${status(s).toLowerCase()}">${status(s)}</span></p><p>Sessions attended: <b>${sessions(s)} / 8</b></p><p class="muted">${esc(s.notes||'No additional notes.')}</p>`:'Select a player to preview their fee and session summary.'}
-$('studentForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value||crypto.randomUUID();let s={id,name:$('name').value.trim(),age:$('age').value,batch:$('batch').value,timing:$('timing').value.trim(),phone:$('phone').value.trim(),fee:Number($('fee').value||0),paid:Number($('paid').value||0),dueDate:$('dueDate').value,notes:$('notes').value.trim()};if(s.paid>s.fee&&!confirm('Paid amount is greater than the fee. Save anyway?'))return;let i=students.findIndex(x=>x.id===id);if(i>=0)students[i]=s;else students.push(s);$('studentModal').classList.remove('open');save()});
-$('addStudent').onclick=$('addTop').onclick=()=>openModal();$('cancelModal').onclick=()=>$('studentModal').classList.remove('open');
-$('studentSearch').oninput=render;$('feeSearch').oninput=render;$('attDate').onchange=render;$('attBatch').onchange=render;$('parentSelect').onchange=parentPreview;
-document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));['dashboard','students','fees','attendance','parents'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab));$('pageTitle').textContent=btn.textContent;render()});
-$('backupBtn').onclick=()=>{let blob=new Blob([JSON.stringify({students,attendance},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shrav-academy-backup.json';a.click();URL.revokeObjectURL(a.href)};
-$('attDate').value=new Date().toISOString().slice(0,10);render();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const SUPABASE_URL='https://wwbwlvvvhtmdbmxpqngx.supabase.co';
+const SUPABASE_KEY='sb_publishable_EbKr6BjJf8QVmbjSW7kbxg_JrLweMYF';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null, profile=null, students=[], fees=[], attendance=[];
+const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const msg=(s)=>$('appMsg').textContent=s||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paidFor=id=>fees.filter(f=>f.student_id===id).reduce((a,f)=>a+Number(f.amount_paid||0),0);
+const dueFor=id=>fees.filter(f=>f.student_id===id).reduce((a,f)=>a+Number(f.amount_due||0),0);
+const pendingFor=id=>Math.max(0,dueFor(id)-paidFor(id));
+const sessionsFor=id=>attendance.filter(a=>a.student_id===id&&a.status==='Present').length;
+function showApp(on){$('loginView').classList.toggle('hidden',on);$('appView').classList.toggle('hidden',!on);$('headerActions').classList.toggle('hidden',!on)}
+async function login(){ $('loginMsg').textContent='Signing in…';const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginMsg').textContent=error.message;return}await loadProfile(data.user)}
+async function loadProfile(user){currentUser=user;const {data,error}=await db.from('profiles').select('user_id,full_name,phone,role').eq('user_id',user.id).single();if(error||!data){await db.auth.signOut();$('loginMsg').textContent='Profile not found. Ask the academy admin to check your profile.';return}if(!['admin','coach'].includes(data.role)){await db.auth.signOut();$('loginMsg').textContent='This login is for academy staff only.';return}profile=data;$('who').textContent=data.full_name+' · '+data.role.toUpperCase();showApp(true);$('addStudent').classList.toggle('hidden',data.role!=='admin');await loadData()}
+async function loadData(){msg('Loading academy records…');const results=await Promise.all([db.from('students').select('*').order('created_at',{ascending:false}),db.from('fees').select('*'),db.from('attendance').select('*')]);for(let i=0;i<results.length;i++){if(results[i].error){msg('Could not load records: '+results[i].error.message);return}}students=results[0].data||[];fees=results[1].data||[];attendance=results[2].data||[];render();msg('')}
+function render(){$('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('kStudents').textContent=students.length;$('kReceived').textContent=money(fees.reduce((a,f)=>a+Number(f.amount_paid||0),0));$('kDue').textContent=money(students.reduce((a,s)=>a+pendingFor(s.id),0));$('kPending').textContent=students.filter(s=>pendingFor(s.id)>0).length;
+let due=students.filter(s=>pendingFor(s.id)>0);$('dashDue').innerHTML=due.length?due.map(s=>`<p>${esc(s.full_name)} <b style="float:right">${money(pendingFor(s.id))}</b></p>`).join(''):'No pending fees.';
+let q=$('studentSearch').value.toLowerCase();$('studentRows').innerHTML=students.filter(s=>(s.full_name+' '+(s.parent_phone||'')+' '+(s.batch_day||'')).toLowerCase().includes(q)).map(s=>`<tr><td><b>${esc(s.full_name)}</b></td><td>${esc(s.age_group||'—')}</td><td>${esc(s.batch_day||'—')} · ${esc(s.batch_timing||'')}</td><td>${esc(s.parent_name||'—')}<br>${esc(s.parent_phone||'')}</td><td>${money(s.monthly_fee)}</td><td>${profile.role==='admin'?`<button class="secondary" onclick="editStudent('${s.id}')">Edit</button> <button class="danger" onclick="deleteStudent('${s.id}')">Delete</button>`:'Staff view'}</td></tr>`).join('')||'<tr><td colspan="6">No students found.</td></tr>';
+let fq=$('feeSearch').value.toLowerCase();$('feeRows').innerHTML=students.filter(s=>s.full_name.toLowerCase().includes(fq)).map(s=>`<tr><td>${esc(s.full_name)}</td><td>${money(dueFor(s.id))}</td><td>${money(paidFor(s.id))}</td><td>${money(pendingFor(s.id))}</td><td>${esc((fees.filter(f=>f.student_id===s.id).sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''))[0]||{}).due_date||'—')}</td><td>${profile.role==='admin'?`<button class="secondary" onclick="openPayment('${s.id}')">Record payment</button>`:'Admin only'}</td></tr>`).join('')||'<tr><td colspan="6">No fee records.</td></tr>';
+let day=$('attDate').value,batch=$('attBatch').value;let dayRows=attendance.filter(a=>a.attendance_date===day);$('attRows').innerHTML=students.filter(s=>!batch||s.batch_day===batch).map(s=>{let a=dayRows.find(x=>x.student_id===s.id);return `<tr><td>${esc(s.full_name)}</td><td>${esc(s.batch_day||'—')}</td><td><button class="${a?.status==='Present'?'':'secondary'}" onclick="markAttendance('${s.id}','Present')">Present</button> <button class="${a?.status==='Absent'?'danger':'secondary'}" onclick="markAttendance('${s.id}','Absent')">Absent</button></td><td>${sessionsFor(s.id)} / 8</td></tr>`}).join('')||'<tr><td colspan="4">No players in this batch.</td></tr>'}
+function openStudent(s){$('studentForm').reset();$('editId').value=s?.id||'';$('modalTitle').textContent=s?'Edit student':'Add student';$('name').value=s?.full_name||'';$('dob').value=s?.date_of_birth||'';$('age').value=s?.age_group||'U10';$('batch').value=s?.batch_day||'Saturday';$('timing').value=s?.batch_timing||'';$('parentName').value=s?.parent_name||'';$('phone').value=s?.parent_phone||'';$('fee').value=s?.monthly_fee??2500;$('notes').value=s?.notes||'';$('studentModal').classList.add('open')}
+function editStudent(id){openStudent(students.find(s=>s.id===id))}
+async function saveStudent(e){e.preventDefault();if(profile.role!=='admin')return;let id=$('editId').value;let row={full_name:$('name').value.trim(),date_of_birth:$('dob').value||null,age_group:$('age').value,batch_day:$('batch').value,batch_timing:$('timing').value.trim(),parent_name:$('parentName').value.trim(),parent_phone:$('phone').value.trim(),monthly_fee:Number($('fee').value||0),notes:$('notes').value.trim()};let res=id?await db.from('students').update(row).eq('id',id):await db.from('students').insert(row);if(res.error){alert('Could not save student: '+res.error.message);return}$('studentModal').classList.remove('open');await loadData()}
+async function deleteStudent(id){let s=students.find(x=>x.id===id);if(!confirm('Delete '+s.full_name+'?'))return;let {error}=await db.from('students').delete().eq('id',id);if(error){alert(error.message);return}await loadData()}
+function openPayment(id){let s=students.find(x=>x.id===id);$('paymentStudentId').value=id;$('amountPaid').value=paidFor(id);$('paymentDueDate').value='';$('paymentNote').value='';$('paymentModal').classList.add('open')}
+async function savePayment(e){e.preventDefault();if(profile.role!=='admin')return;let id=$('paymentStudentId').value,old=fees.filter(f=>f.student_id===id).sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''))[0],total=Number($('amountPaid').value||0),row={student_id:id,amount_due:Number(students.find(s=>s.id===id).monthly_fee||0),amount_paid:total,due_date:$('paymentDueDate').value||old?.due_date||null,payment_date:new Date().toISOString().slice(0,10),payment_note:$('paymentNote').value.trim()};let res=old?await db.from('fees').update(row).eq('id',old.id):await db.from('fees').insert(row);if(res.error){alert('Could not save payment: '+res.error.message);return}$('paymentModal').classList.remove('open');await loadData()}
+async function markAttendance(id,status){let day=$('attDate').value,existing=attendance.find(a=>a.student_id===id&&a.attendance_date===day);let result=existing?await db.from('attendance').update({status,marked_by:currentUser.id}).eq('id',existing.id):await db.from('attendance').insert({student_id:id,attendance_date:day,status,marked_by:currentUser.id});if(result.error){alert('Attendance not saved: '+result.error.message);return}await loadData()}
+$('loginBtn').onclick=login;$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
+$('addStudent').onclick=()=>openStudent();$('studentForm').onsubmit=saveStudent;$('cancelModal').onclick=()=>$('studentModal').classList.remove('open');$('paymentForm').onsubmit=savePayment;$('cancelPayment').onclick=()=>$('paymentModal').classList.remove('open');
+$('studentSearch').oninput=render;$('feeSearch').oninput=render;$('attDate').onchange=render;$('attBatch').onchange=render;
+document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));['dashboard','students','fees','attendance'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab));$('pageTitle').textContent=btn.textContent;render()});
+$('attDate').value=new Date().toISOString().slice(0,10);
+(async()=>{const {data}=await db.auth.getSession();if(data.session)await loadProfile(data.session.user)})();
 </script>
 </body></html>
